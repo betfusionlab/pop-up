@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POPUP TEMPLATE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Montserrat', sans-serif;
+      display:flex;
+      justify-content:center;
+      padding:50px 10px;
+      background:#111;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity:0; transform:translateY(-20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform:scale(.95); }
+      50% { transform:scale(1); }
+      100% { transform:scale(.95); }
+    }
+
+    .base-popup {
+      max-width:480px;
+      width:100%;
+    }
+
+    .container-popup {
+      background:#2a2a2a;
+      color:#fff;
+      border-radius:20px;
+      border:4px solid #fff;
+      text-align:center;
+      padding-bottom:24px;
+      box-shadow:0 0 30px rgba(0,0,0,.6);
+    }
+
+    .imagem-wrapper {
+      position:relative;
+      overflow:hidden;
+      border-radius:20px 20px 0 0;
+    }
+
+    .imagem-principal {
+      width:100%;
+      display:block;
+    }
+
+    .fade-overlay {
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      height:40%;
+      background:linear-gradient(to bottom, transparent, #2a2a2a);
+    }
+
+    .secao-titulo {
+      padding:20px 16px 10px;
+    }
+
+    .titulo {
+      font-size:1.4rem;
+      font-weight:900;
+    }
+
+    .destaque { color:#ffcc00; }
+
+    .subtitulo {
+      font-size:.95rem;
+      margin-top:6px;
+      font-weight:600;
+      opacity:.9;
+    }
+
+    .secao-ofertas {
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .link-oferta {
+      text-decoration:none;
+      color:#fff;
+      background:linear-gradient(45deg,#444,#222);
+      border:2px solid #fff;
+      border-radius:10px;
+      padding:14px;
+      font-weight:800;
+      animation:fadeInDown .5s ease forwards, pulse 4s infinite;
+    }
+
+    .link-oferta:nth-child(1) {
+      background:linear-gradient(45deg,#ffcc00,#c88a00);
+      color:#000;
+    }
+
+    .secao-rodape {
+      padding:12px;
+      font-size:.75rem;
+      opacity:.85;
+    }
+
+    .link-recusar {
+      color:#fff;
+      text-decoration:underline;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    .card-timer {
+      margin:0 auto 10px;
+      background:#c40000;
+      color:#fff;
+      padding:10px;
+      border-radius:12px;
+      width:80%;
+      font-weight:900;
+      animation:fadeInDown .5s ease 1s forwards;
+    }
+
+    .timer-countdown {
+      color:#ffcc00;
+      font-size:1.3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="base-popup">
+
+  <div class="card-timer">
+    OFERTA EXPIRA EM <span id="countdown">30:00</span>
+  </div>
+
+  <div class="container-popup">
+
+    <div class="imagem-wrapper">
+      <img class="imagem-principal"
+           src="https://via.placeholder.com/800x400/333/ffffff?text=IMAGEM+PRINCIPAL"
+           alt="Imagem principal">
+      <div class="fade-overlay"></div>
+    </div>
+
+    <div class="secao-titulo">
+      <h1 class="titulo">ESCOLHA SUA <span class="destaque">MISSÃO</span></h1>
+      <p class="subtitulo">Selecione uma das opções abaixo</p>
+    </div>
+
+    <div class="secao-ofertas">
+      <a href="#" class="link-oferta">Opção 1 – Destaque</a>
+      <a href="#" class="link-oferta">Opção 2</a>
+      <a href="#" class="link-oferta">Opção 3</a>
+    </div>
+
+    <div class="secao-rodape">
+      <a class="link-recusar" href="#">Recusar oferta</a>
+      <div>{{user_id}}</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  let timeLeft = 29 * 60;
+  function tick(){
+    const m = String(Math.floor(timeLeft / 60)).padStart(2,'0');
+    const s = String(timeLeft % 60).padStart(2,'0');
+    document.getElementById('countdown').textContent = `${m}:${s}`;
+    timeLeft = timeLeft > 0 ? timeLeft - 1 : 29 * 60;
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+</script>
+
+</body>
+</html>
